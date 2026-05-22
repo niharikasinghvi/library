@@ -34,3 +34,21 @@ def buy_book(book_name: str):
         if book.name.lower() == book_name.lower():
             return books.pop(i)
     raise HTTPException(status_code=404, detail=f"Book '{book_name}' not found")
+
+
+@app.patch("/books/{book_name}/year", response_model=Book)
+def update_edition(book_name: str, year: int):
+    for book in books:
+        if book.name.lower() == book_name.lower():
+            book.year = year
+            return book
+    raise HTTPException(status_code=404, detail=f"Book '{book_name}' not found")
+
+def get_reviews(book_name: str):
+    return {
+        "book": book_name,
+        "reviews": [
+            {"user": "alice", "rating": 5, "comment": "loved it"},
+            {"user": "bob", "rating": 3, "comment": "it was ok"}
+        ]
+    }
