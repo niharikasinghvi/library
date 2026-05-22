@@ -134,6 +134,71 @@ export class PlantstorellcApiClient {
     }
 
     /**
+     * @param {PlantstorellcApi.BuyBookBooksBookNameDeleteRequest} request
+     * @param {PlantstorellcApiClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link PlantstorellcApi.NotFoundError}
+     * @throws {@link PlantstorellcApi.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.buyBookBooksBookNameDelete({
+     *         book_name: "book_name"
+     *     })
+     */
+    public buyBookBooksBookNameDelete(
+        request: PlantstorellcApi.BuyBookBooksBookNameDeleteRequest,
+        requestOptions?: PlantstorellcApiClient.RequestOptions,
+    ): core.HttpResponsePromise<PlantstorellcApi.Book> {
+        return core.HttpResponsePromise.fromPromise(this.__buyBookBooksBookNameDelete(request, requestOptions));
+    }
+
+    private async __buyBookBooksBookNameDelete(
+        request: PlantstorellcApi.BuyBookBooksBookNameDeleteRequest,
+        requestOptions?: PlantstorellcApiClient.RequestOptions,
+    ): Promise<core.WithRawResponse<PlantstorellcApi.Book>> {
+        const { book_name: bookName } = request;
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `books/${core.url.encodePathParam(bookName)}`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as PlantstorellcApi.Book, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new PlantstorellcApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new PlantstorellcApi.UnprocessableEntityError(
+                        _response.error.body as PlantstorellcApi.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.PlantstorellcApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/books/{book_name}");
+    }
+
+    /**
      * Make a passthrough request using the SDK's configured auth, retry, logging, etc.
      * This is useful for making requests to endpoints not yet supported in the SDK.
      * The input can be a URL string, URL object, or Request object. Relative paths are resolved against the configured base URL.

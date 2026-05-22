@@ -26,3 +26,11 @@ def get_books():
 def add_book(book: Book):
     books.append(book)
     return book
+
+
+@app.delete("/books/{book_name}", response_model=Book)
+def buy_book(book_name: str):
+    for i, book in enumerate(books):
+        if book.name.lower() == book_name.lower():
+            return books.pop(i)
+    raise HTTPException(status_code=404, detail=f"Book '{book_name}' not found")

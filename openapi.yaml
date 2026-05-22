@@ -39,6 +39,32 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /books/{book_name}:
+    delete:
+      summary: Buy Book
+      operationId: buy_book_books__book_name__delete
+      parameters:
+        - name: book_name
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Book Name
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '404':
+          description: Book not found
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
 components:
   schemas:
     Book:
