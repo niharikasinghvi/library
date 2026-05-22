@@ -44,11 +44,3 @@ def update_edition(book_name: str, year: int):
             return book
     raise HTTPException(status_code=404, detail=f"Book '{book_name}' not found")
 
-def get_reviews(book_name: str):
-    return {
-        "book": book_name,
-        "reviews": [
-            {"user": "alice", "rating": 5, "comment": "loved it"},
-            {"user": "bob", "rating": 3, "comment": "it was ok"}
-        ]
-    }
